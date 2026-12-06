@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CIV - Jeu virtuel</title>
+<style>
+:root{--o:#FF7A00;--od:#E06800;--ol:#FFF1E3;--w:#FFFFFF;--t:#000;--g:#6b6b6b;--line:#f0dcc8}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--w);color:var(--t);max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:140px}
+header{position:sticky;top:0;z-index:5;background:var(--w);padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:30px;font-weight:900;letter-spacing:3px;color:var(--o)}
+.sub{font-size:12px;color:var(--g)}
+main{padding:16px}
+.view{display:none}.view.on{display:block}
+h2{font-size:19px;margin:22px 0 12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--o);color:var(--w);border-radius:18px;padding:16px}
+.card.alt{background:var(--ol);color:var(--t);border:1.5px solid var(--o)}
+.card small{display:block;font-size:12px;opacity:.9}
+.card b{font-size:24px;display:block;margin-top:6px}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--o);color:var(--w);font-size:16px;font-weight:700;padding:14px;cursor:pointer;margin-top:12px}
+.btn:active{background:var(--od)}
+.btn.ghost{background:var(--w);color:var(--o);border:2px solid var(--o)}
+.btn.sm{width:auto;display:inline-block;padding:9px 16px;font-size:14px;margin:0;border-radius:10px}
+.btn:disabled{background:#ddd;color:#888;border-color:#ddd}
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.ic{background:none;border:0;text-align:center;font-size:12px;font-weight:600;color:var(--t);cursor:pointer}
+.ic span{display:flex;width:56px;height:56px;margin:0 auto 6px;border-radius:50%;background:var(--ol);border:1.5px solid var(--o);align-items:center;justify-content:center;font-size:24px}
+.big{margin-top:20px;display:grid;gap:10px}
+.big .btn{margin:0;padding:18px;font-size:17px}
+.item{border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.item h3{font-size:17px;color:var(--o)}
+.row{display:flex;justify-content:space-between;font-size:14px;padding:3px 0}
+.row span:first-child{color:var(--g)}
+.mission{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.mission p{font-size:15px;font-weight:600}.mission small{color:var(--o);font-weight:700}
+input[type=text]{width:100%;border:1.5px solid var(--o);border-radius:12px;padding:12px;font-size:16px;margin-top:8px;text-transform:uppercase}
+.rank{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--line)}
+.rank i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--ol);color:var(--o);font-weight:800;display:flex;align-items:center;justify-content:center}
+.rank.me{background:var(--ol);border-radius:12px;border:1.5px solid var(--o)}
+.rank em{margin-left:auto;font-style:normal;font-weight:700}
+.bar{height:8px;background:var(--ol);border-radius:6px;overflow:hidden;margin:8px 0}
+.bar div{height:100%;background:var(--o)}
+.empty{color:var(--g);font-size:14px;text-align:center;padding:14px}
+nav{position:fixed;bottom:34px;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--w);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;padding:10px 0;font-size:11px;font-weight:600;color:var(--g);cursor:pointer}
+nav button span{display:block;font-size:20px}
+nav button.on{color:var(--o)}
+footer{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--o);color:var(--w);text-align:center;font-size:13px;font-weight:700;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px))}
+#toast{position:fixed;top:78px;left:50%;transform:translateX(-50%);background:var(--t);color:var(--w);padding:11px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20;max-width:90%;text-align:center}
+#toast.on{opacity:1}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:30;padding:20px}
+#modal.on{display:flex}
+#modal div.box{background:var(--w);border-radius:18px;padding:20px;width:100%;max-width:400px}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--o);background:var(--w);border-radius:12px;padding:12px;margin-top:8px;font-size:15px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #000;outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="logo">CIV</div><div class="sub">Jeu virtuel</div></header>
+<div id="toast"></div>
+
+<main>
+<!-- ACCUEIL -->
+<section class="view on" id="v-home">
+  <div class="cards">
+    <div class="card"><small>Solde Pièces</small><b><span id="bal">0</span> Pièces</b></div>
+    <div class="card alt"><small>Solde Gains</small><b><span id="gain">0</span> Pièce</b></div>
+  </div>
+  <button class="btn" onclick="pointage()">Pointage</button>
+
+  <div class="icons">
+    <button class="ic" onclick="go('missions')"><span>🎯</span>Missions</button>
+    <button class="ic" onclick="pointage()"><span>📅</span>Pointage</button>
+    <button class="ic" onclick="go('missions','gift')"><span>🎁</span>Code cadeau</button>
+    <button class="ic" onclick="go('team')"><span>👥</span>Équipe</button>
+  </div>
+
+  <div class="big">
+    <button class="btn" onclick="go('missions')">Gagner des pièces</button>
+    <button class="btn" onclick="go('rank')">Classement</button>
+    <button class="btn" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Boutique</button>
+  </div>
+
+  <h2 id="shop">Machines Virtuelles CIV</h2>
+  <div id="shopList"></div>
+
+  <h2>Mes Machines</h2>
+  <div id="myList"></div>
+  <button class="btn" id="collectBtn" onclick="collect()">Collecter gains</button>
+  <button class="btn ghost" onclick="convert()">Convertir les gains en Pièces</button>
+</section>
+
+<!-- MISSIONS -->
+<section class="view" id="v-missions">
+  <h2 style="margin-top:4px">Missions</h2>
+  <div class="mission"><div><p>Pointage quotidien</p><small>+100 Pièces</small></div><button class="btn sm" id="mPoint" onclick="pointage()">Réclamer</button></div>
+  <div class="mission"><div><p>Inviter un ami dans le jeu</p><small>+500 Pièces</small></div><button class="btn sm" id="mInvite" onclick="invite()">Inviter</button></div>
+  <div class="mission"><div><p>Répondre à un quiz</p><small>+200 Pièces</small></div><button class="btn sm" id="mQuiz" onclick="quiz()">Jouer</button></div>
+  <div class="item" id="gift">
+    <h3>Code cadeau</h3>
+    <p class="sub" style="margin-top:4px">Entrez votre code (test : CIV2026 = +1000 Pièces)</p>
+    <input type="text" id="code" placeholder="CODE" autocomplete="off">
+    <button class="btn" onclick="redeem()">Valider</button>
+  </div>
+</section>
+
+<!-- CLASSEMENT -->
+<section class="view" id="v-rank">
+  <h2 style="margin-top:4px">Classement Quotidien</h2>
+  <div id="rankList"></div>
+  <div id="myRank" style="margin-top:14px"></div>
+</section>
+
+<!-- EQUIPE -->
+<section class="view" id="v-team">
+  <h2 style="margin-top:4px">Équipe</h2>
+  <div class="item">
+    <h3>Mon code d'équipe</h3>
+    <p style="font-size:26px;font-weight:900;letter-spacing:2px;margin:8px 0" id="teamCode"></p>
+    <p class="sub">Partagez ce code avec vos amis. Dans cette version hors ligne, les invitations sont simulées.</p>
+    <button class="btn" onclick="invite()">Inviter un ami (+500 Pièces)</button>
+  </div>
+  <div class="item"><div class="row"><span>Amis invités</span><b id="friends">0</b></div></div>
+</section>
+</main>
+
+<div id="modal"><div class="box" id="modalBox"></div></div>
+
+<nav>
+  <button class="on" data-v="home" onclick="go('home')"><span>🏠</span>Accueil</button>
+  <button data-v="missions" onclick="go('missions')"><span>🎯</span>Missions</button>
+  <button data-v="rank" onclick="go('rank')"><span>🏆</span>Classement</button>
+  <button data-v="team" onclick="go('team')"><span>👥</span>Équipe</button>
+</nav>
+<footer>Jeu virtuel - Aucun argent réel</footer>
+
+<script>
+const KEY='civ_game_v1';
+const MACHINES=[
+  {id:1,name:'CIV Machine 1',price:4000,perDay:1000,days:60},
+  {id:2,name:'CIV Machine 2',price:7000,perDay:1750,days:60},
+  {id:3,name:'CIV Machine 3',price:15000,perDay:3750,days:60}
+];
+const FAKE=[['Koffi',52000],['Awa',48000],['Yao',41500],['Mariam',36200],['Serge',29800]];
+const today=()=>Math.floor(Date.now()/864e5);
+const fmt=n=>Number(n).toLocaleString('fr-FR');
+
+function fresh(){return{coins:580,gains:0,lastPoint:-1,quizDay:-1,invited:0,inviteDone:false,codeUsed:false,machines:[],team:'CIV-'+Math.random().toString(36).slice(2,6).toUpperCase()}}
+let S;
+try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=fresh()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)}
+const $=id=>document.getElementById(id);
+
+function go(v,anchor){
+  document.querySelectorAll('.view').forEach(e=>e.classList.remove('on'));
+  $('v-'+v).classList.add('on');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  window.scrollTo(0,0);
+  if(anchor)setTimeout(()=>$(anchor).scrollIntoView({behavior:'smooth'}),50);
+  render();
+}
+
+function pointage(){
+  if(S.lastPoint===today()){toast('Pointage déjà réclamé aujourd\'hui. Revenez demain.');return}
+  S.lastPoint=today();S.coins+=100;save();render();toast('+100 Pièces : pointage réclamé');
+}
+
+function buy(id){
+  const m=MACHINES.find(x=>x.id===id);
+  if(S.coins<m.price){toast('Pièces insuffisantes : il vous manque '+fmt(m.price-S.coins)+' Pièces');return}
+  S.coins-=m.price;
+  S.machines.push({id:m.id,uid:Date.now()+Math.random(),bought:today(),last:today(),collected:0});
+  save();render();toast(m.name+' ajoutée à Mes Machines');
+}
+
+function collect(){
+  let total=0,n=0;
+  S.machines.forEach(x=>{
+    const m=MACHINES.find(k=>k.id===x.id);
+    const left=m.days-x.collected;
+    const d=Math.min(today()-x.last,left);
+    if(d>0){total+=d*m.perDay;x.collected+=d;x.last=today();n++}
+  });
+  if(!S.machines.length){toast('Vous n\'avez pas encore de machine');return}
+  if(!total){toast('Aucun gain à collecter pour le moment. Revenez demain.');return}
+  S.gains+=total;save();render();toast('+'+fmt(total)+' Pièces de gains collectées');
+}
+
+function convert(){
+  if(S.gains<=0){toast('Aucun gain à convertir');return}
+  const g=S.gains;S.coins+=g;S.gains=0;save();render();toast(fmt(g)+' Pièces ajoutées à votre solde');
+}
+
+function invite(){
+  if(S.inviteDone){toast('Mission d\'invitation déjà accomplie');return}
+  S.inviteDone=true;S.invited++;S.coins+=500;save();render();toast('+500 Pièces : ami invité (simulation)');
+}
+
+function redeem(){
+  const c=$('code').value.trim().toUpperCase();
+  if(!c){toast('Entrez un code cadeau');return}
+  if(c==='CIV2026'){
+    if(S.codeUsed){toast('Ce code a déjà été utilisé');return}
+    S.codeUsed=true;S.coins+=1000;save();render();$('code').value='';toast('+1000 Pièces : code valide');
+  }else toast('Code invalide');
+}
+
+const QUIZ=[
+ {q:'Quelle est la capitale politique de la Côte d\'Ivoire ?',o:['Abidjan','Yamoussoukro','Bouaké'],a:1},
+ {q:'Combien font 12 x 5 ?',o:['50','60','65'],a:1},
+ {q:'Quelle est la couleur principale de CIV ?',o:['Bleu','Vert','Orange'],a:2}
+];
+function quiz(){
+  if(S.quizDay===today()){toast('Quiz déjà fait aujourd\'hui. Revenez demain.');return}
+  const q=QUIZ[Math.floor(Math.random()*QUIZ.length)];
+  $('modalBox').innerHTML='<h3>'+q.q+'</h3>'+q.o.map((o,i)=>'<button class="opt" onclick="answer('+i+','+q.a+')">'+o+'</button>').join('')+'<button class="btn ghost" onclick="closeM()">Annuler</button>';
+  $('modal').classList.add('on');
+}
+function answer(i,a){
+  closeM();S.quizDay=today();
+  if(i===a){S.coins+=200;toast('Bonne réponse ! +200 Pièces')}else toast('Mauvaise réponse. Retentez demain.');
+  save();render();
+}
+function closeM(){$('modal').classList.remove('on')}
+
+function render(){
+  $('bal').textContent=fmt(S.coins);
+  $('gain').textContent=fmt(S.gains);
+  $('teamCode').textContent=S.team;
+  $('friends').textContent=S.invited;
+
+  $('shopList').innerHTML=MACHINES.map(m=>`
+    <div class="item"><h3>${m.name}</h3>
+      <div class="row"><span>Prix</span><b>${fmt(m.price)} Pièces</b></div>
+      <div class="row"><span>Gain</span><b>${fmt(m.perDay)} Pièces / jour</b></div>
+      <div class="row"><span>Durée</span><b>${m.days} jours</b></div>
+      <div class="row"><span>Total</span><b>${fmt(m.perDay*m.days)} Pièces</b></div>
+      <button class="btn" onclick="buy(${m.id})">Acheter avec des Pièces</button>
+    </div>`).join('');
+
+  $('myList').innerHTML=S.machines.length?S.machines.map(x=>{
+    const m=MACHINES.find(k=>k.id===x.id),left=m.days-x.collected;
+    return `<div class="item"><h3>${m.name}</h3>
+      <div class="row"><span>Gain</span><b>${fmt(m.perDay)} Pièces / jour</b></div>
+      <div class="row"><span>Jours restants</span><b>${left} / ${m.days}</b></div>
+      <div class="bar"><div style="width:${x.collected/m.days*100}%"></div></div>
+      <div class="row"><span>Déjà collecté</span><b>${fmt(x.collected*m.perDay)} Pièces</b></div></div>`}).join(''):'<p class="empty">Aucune machine. Achetez-en une dans la boutique.</p>';
+
+  $('mPoint').disabled=S.lastPoint===today();
+  $('mInvite').disabled=S.inviteDone;
+  $('mQuiz').disabled=S.quizDay===today();
+
+  const me=S.coins+S.gains;
+  const all=FAKE.map(f=>({n:f[0],c:f[1]})).concat([{n:'Moi',c:me,me:true}]).sort((a,b)=>b.c-a.c);
+  $('rankList').innerHTML=all.slice(0,5).map((p,i)=>`<div class="rank${p.me?' me':''}"><i>${i+1}</i><span>${p.n}</span><em>${fmt(p.c)} Pièces</em></div>`).join('');
+  const r=all.findIndex(p=>p.me)+1;
+  $('myRank').innerHTML=`<div class="rank me"><i>${r}</i><span>Mon rang</span><em>${fmt(me)} Pièces</em></div>`;
+}
+render();
+</script>
+</body>
+</html>
