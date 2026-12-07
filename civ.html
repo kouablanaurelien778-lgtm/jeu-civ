@@ -348,3 +348,519 @@
           tot: 1490400,
           quota: 2,
           img: "p6.jpg
+
+var M = [
+        { lv: 1, need: 3, r: 1000 },
+        { lv: 2, need: 10, r: 3000 },
+        { lv: 3, need: 30, r: 8000 }
+      ];
+
+      function makeZeroArr(val) {
+        return P.map(function() { return typeof val === "function" ? val() : val; });
+      }
+
+      var S = {
+        bal: 0,
+        ben: 0,
+        day: 1,
+        own: makeZeroArr(0),
+        last: makeZeroArr(function() { return []; }),
+        friends: 3,
+        rw: 0,
+        mdone: [],
+        lastPt: 0,
+        code: 0,
+        hist: [],
+        pseudo: "Joueur"
+      };
+
+      function normalizeOwn(arr) {
+        var base = makeZeroArr(0);
+        if (!Array.isArray(arr)) return base;
+        for (var i = 0; i < P.length; i++) {
+          base[i] = Number(arr[i]) || 0;
+        }
+        return base;
+      }
+
+      function normalizeLast(arr) {
+        var base = makeZeroArr(function() { return []; });
+        if (!Array.isArray(arr)) return base;
+        for (var i = 0; i < P.length; i++) {
+          base[i] = Array.isArray(arr[i]) ? arr[i] : [];
+        }
+        return base;
+      }
+
+      function syncToSupabase(customPayload) {
+        S.own = normalizeOwn(S.own);
+        S.last = normalizeLast(S.last);
+        S.hist = Array.isArray(S.hist) ? S.hist : [];
+
+        try {
+          localStorage.setItem("km7_tycoon_save", JSON.stringify(S));
+        } catch (e) {}
+
+        if (!sb || !PLAYER_ID) return Promise.resolve(null);
+
+        var payload = Object.assign({
+          pseudo: S.pseudo || "Joueur",
+          bal: Number(S.bal) || 0,
+          ben: Number(S.ben) || 0,
+          day: Number(S.day) || 1,
+          own: S.own,
+          hist: S.hist,
+          updated_at: new Date().toISOString()
+        }, customPayload || {});
+
+        return sb.from("players").update(payload).eq("id", PLAYER_ID).select().maybeSingle().then(function(res) {
+          if (res.error) {
+            console.error("Erreur update Supabase:", res.error);
+            throw res.error;
+          }
+          return res.data;
+        });
+      }
+
+      function applyPlayerRow(row) {
+        if (!row) return;
+        if (row.id) {
+          PLAYER_ID = row.id;
+          try {
+            localStorage.setItem("km7_player_id", PLAYER_ID);
+          } catch (e) {}
+        }
+        S.pseudo = row.pseudo || S.pseudo || "Joueur";
+        if (typeof row.bal !== "undefined" && row.bal !== null) S.bal = Number(row.bal) || 0;
+        if (typeof row.ben !== "undefined" && row.ben !== null) S.ben = Number(row.ben) || 0;
+        if (typeof row.day !== "undefined" && row.day !== null) S.day = Number(row.day) || 1;
+        if (Array.isArray(row.own)) S.own = normalizeOwn(row.own);
+        if (Array.isArray(row.hist)) S.hist = row.hist;
+        try {
+          localStorage.setItem("km7_tycoon_save", JSON.stringify(S));
+        } catch (e) {}
+        if (typeof render === "function") render(false);
+      }
+
+      async function refreshPlayerFromServer() {
+        if (!sb || !PLAYER_ID) return;
+        var res = await sb.from("players").select("*").eq("id", PLAYER_ID).maybeSingle();
+        if (!res.error && res.data) {
+          applyPlayerRow(res.data);
+        }
+      }
+
+      function load() {
+        try {
+          var t = localStorage.getItem("km7_tycoon_save");
+          if (t) {
+            var d = JSON.parse(t);
+            Object.assign(S, d);
+          }
+        } catch (e) {}
+
+        S.own = normalizeOwn(S.own);
+        S.last = normalizeLast(S.last);
+        S.hist = Array.isArray(S.hist) ? S.hist : [];
+
+        if (!sb || !PLAYER_ID) return;
+
+        sb.from("players").select("*").eq("id", PLAYER_ID).maybeSingle().then(function(res) {
+          if (!res.error && res.data) {
+            applyPlayerRow(res.data);
+          }
+        });
+      }
+
+      function normPhone(v) {
+        var d = String(v || "").replace(/\D/g, "");
+        if (d.indexOf("225") === 0 && d.length > 10) d = d.slice(3);
+        return "+225" + d;
+      }
+
+      function showAuth(msg) {
+        var el = document.getElementById("auth-screen");
+        if (el) el.style.display = "flex";
+        var m = document.getElementById("auth-msg");
+        if (m) m.textContent = msg || "";
+      }
+
+      function hideAuth() {
+        var el = document.getElementById("auth-screen");
+        if (el) el.style.display = "none";
+      }
+
+      function registerPlayer() {
+        var rawPhone = document.getElementById("auth-phone").value.trim();
+        var pass = document.getElementById("auth-pass").value;
+        var rem = document.getElementById("auth-rem") && document.getElementById("auth-rem").checked;
+        var digits = rawPhone.replace(/\D/g, "");
+        if (!digits || digits.length < 8) { showAuth("Entrez un numéro +225 valide."); return; }
+        if (!pass || pass.length < 4) { showAuth("Mot de passe : 4 caractères minimum."); return; }
+        if (!sb) { showAuth("Connexion base indisponible."); return; }
+        var phone = normPhone(digits);
+        showAuth("Inscription en cours...");
+
+        sb.from("players").select("*").eq("phone", phone).then(function(res) {
+          if (res.error) { showAuth("Erreur : " + res.error.message); return; }
+          if (res.data && res.data.length > 0) {
+            showAuth("Ce numéro est déjà inscrit. Cliquez sur Se connecter.");
+            return;
+          }
+          var newRow = {
+            phone: phone,
+            password: pass,
+            pseudo: "Joueur " + digits.slice(-4),
+            bal: 0,
+            ben: 0,
+            day: 1,
+            own: makeZeroArr(0),
+            hist: [],
+            updated_at: new Date().toISOString()
+          };
+          sb.from("players").insert(newRow).select().then(function(ins) {
+            if (ins.error || !ins.data || !ins.data[0]) {
+              showAuth("Erreur inscription : " + (ins.error ? ins.error.message : "réessayez"));
+              return;
+            }
+            if (rem) {
+              try { localStorage.setItem("km7_phone", phone); } catch (e) {}
+            }
+            applyPlayerRow(ins.data[0]);
+            hideAuth();
+            var refId = null;
+            try { refId = localStorage.getItem("km7_referrer_id"); } catch (e) {}
+            if (refId && typeof sb !== "undefined" && ins && ins.data && ins.data[0] && refId !== ins.data[0].id) {
+              sb.from("players")
+                .select("friends")
+                .eq("id", refId)
+                .maybeSingle()
+                .then(function(r) {
+                  if (r && r.data) {
+                    var nextFriends = (Number(r.data.friends) || 0) + 1;
+                    sb.from("players")
+                      .update({ friends: nextFriends })
+                      .eq("id", refId)
+                      .then(function() {
+                        try { localStorage.removeItem("km7_referrer_id"); } catch (e) {}
+                      });
+                  }
+                });
+            }
+          });
+        });
+      }
+
+      function loginPlayer() {
+        var rawPhone = document.getElementById("auth-phone").value.trim();
+        var pass = document.getElementById("auth-pass").value;
+        var rem = document.getElementById("auth-rem") && document.getElementById("auth-rem").checked;
+        var digits = rawPhone.replace(/\D/g, "");
+        if (!digits) { showAuth("Entrez votre numéro de téléphone."); return; }
+        if (!pass) { showAuth("Entrez votre mot de passe."); return; }
+        if (!sb) { showAuth("Connexion base indisponible."); return; }
+        var phone = normPhone(digits);
+        showAuth("Connexion...");
+
+        sb.from("players").select("*").eq("phone", phone).then(function(res) {
+          if (res.error) { showAuth("Erreur : " + res.error.message); return; }
+          var user = (res.data && res.data[0]) ? res.data[0] : null;
+          if (!user) { showAuth("Compte introuvable. Cliquez sur S'inscrire."); return; }
+          if (user.password !== pass) { showAuth("Mot de passe incorrect."); return; }
+          if (rem) {
+            try { localStorage.setItem("km7_phone", phone); } catch (e) {}
+          }
+          applyPlayerRow(user);
+          hideAuth();
+        });
+      }
+
+      (function initAuthGate() {
+        try {
+          var savedPhone = localStorage.getItem("km7_phone");
+          if (savedPhone && document.getElementById("auth-phone")) {
+            document.getElementById("auth-phone").value = savedPhone.replace(/^\+225/, "");
+          }
+        } catch (e) {}
+        if (!PLAYER_ID) {
+          showAuth("");
+        } else {
+          hideAuth();
+        }
+      })();
+
+      function $(i) { return document.getElementById(i); }
+      function fmt(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+      function log(t) {
+        if (!Array.isArray(S.hist)) S.hist = [];
+        S.hist.unshift("Jour " + S.day + " · " + t);
+        S.hist = S.hist.slice(0, 40);
+      }
+
+      function fallbackApplianceSvg(p) {
+        var icon = (p && p.badge) ? p.badge : "🔌";
+        return '<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#e3f3ff,#f4faff);color:#0e67b8;font-size:28px;font-weight:800">' +
+          '<span>' + icon + '</span>' +
+          '<span style="font-size:10px;margin-top:4px;color:#5c768d">IMG #' + (p ? p.n : "") + '</span>' +
+        '</div>';
+      }
+
+      function renderProductImage(p) {
+        var src = p.img || "";
+        return '<div class="p-media">' +
+          '<img src="' + src + '" alt="' + p.name + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'" />' +
+          '<div style="display:' + (src ? 'none' : 'flex') + ';width:100%;height:100%">' + fallbackApplianceSvg(p) + '</div>' +
+        '</div>';
+      }
+
+      function cleanRealLabels() {
+        var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+        var n;
+        while ((n = walk.nextNode())) {
+          if (n.parentElement && n.parentElement.closest("#auth-screen")) continue;
+          var t = n.nodeValue;
+          if (!t) continue;
+          var nt = t
+            .replace(/Produit\s+VIRTUEL/gi, "Produit")
+            .replace(/Pièces\s+Virtuelles?/gi, "FCFA")
+            .replace(/Pièces\s+réel(?:les?)?/gi, "FCFA")
+            .replace(/Pièces\s+de\s+Récompenses?/gi, "FCFA de Récompense")
+            .replace(/\bPièces\b/g, "FCFA");
+          if (nt !== t) n.nodeValue = nt;
+        }
+      }
+
+      function initMeAccountBox() {
+        var histEl = document.getElementById("hist");
+        if (!histEl || document.getElementById("km7-me-box")) return;
+        var box = document.createElement("div");
+        box.id = "km7-me-box";
+        box.className = "card";
+        box.innerHTML =
+          "<h2>Mon Compte</h2>" +
+          "<p style='margin:6px 0 12px 0;'>Connecté : <b id='km7-me-pseudo'>-</b></p>" +
+          "<button type='button' onclick='logoutPlayer()' style='width:100%;padding:10px;border:none;border-radius:8px;background:#c0392b;color:#fff;font-weight:bold;cursor:pointer;'>Déconnexion</button>";
+        histEl.parentNode.insertBefore(box, histEl);
+      }
+
+      function render(shouldSync) {
+        S.own = normalizeOwn(S.own);
+        S.last = normalizeLast(S.last);
+
+        $("bal").textContent = fmt(S.bal);
+        $("ben").textContent = fmt(S.ben);
+        $("bal2").textContent = fmt(S.bal) + " FCFA";
+        $("ben2").textContent = fmt(S.ben) + " FCFA";
+        $("day").textContent = S.day;
+        $("rw").textContent = fmt(S.rw);
+        ["fr", "fr2", "fr3"].forEach(function(i) { $(i).textContent = S.friends; });
+
+        $("prods").innerHTML = P.map(function(p, i) {
+          var owned = Number(S.own[i]) || 0;
+          var maxQ = Number(p.quota) || 2;
+          var full = owned >= maxQ;
+          var canBuy = !full && (Number(S.bal) || 0) >= p.price;
+
+          return '<div class="p-card">' +
+            '<div class="p-top">' +
+              '<div class="p-brand">' +
+                '<span class="p-flag"><i style="background:#f77f00"></i><i style="background:#ffffff"></i><i style="background:#009e60"></i></span>' +
+                '<span>2026<br>2031</span>' +
+              '</div>' +
+              '<span class="p-quota">Quota ' + owned + ' / ' + maxQ + '</span>' +
+            '</div>' +
+            '<div class="p-body">' +
+              renderProductImage(p) +
+              '<div class="p-info">' +
+                '<h3 class="p-title">' + p.name + '</h3>' +
+                '<div class="p-cycle"><span>Cycle de profit</span><span class="days">' + p.days + ' jours</span></div>' +
+                '<div class="p-stats">' +
+                  '<div class="p-stat"><b>F ' + fmt(p.d) + '</b><small>Profit quotidien</small></div>' +
+                  '<div class="p-stat"><b>F ' + fmt(p.tot) + '</b><small>Revenu total</small></div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" class="p-buy" onclick="buy(' + i + ')"' + (full ? ' disabled' : '') + '>' +
+              (full ? 'Quota atteint (' + owned + '/' + maxQ + ')' : (canBuy ? 'Buy ' + p.price : 'Buy ' + p.price + ' · Solde insuffisant')) +
+            '</button>' +
+          '</div>';
+        }).join("");
+
+        var h = "";
+        P.forEach(function(p, i) {
+          for (var k = 0; k < S.own[i]; k++) {
+            var o = S.last[i][k] || { left: p.days, c: 0 };
+            var ok = o.c !== S.day && o.left > 0;
+            h += '<div class="mis"><b>' + p.name + '</b> (n°' + (k + 1) + ')<br>Reste : ' + o.left + ' jours en jeu · +' + fmt(p.d) + '/jour' +
+              '<button class="b" onclick="collect(' + i + ',' + k + ')"' + (ok ? '' : ' disabled') + '>' +
+              (o.left <= 0 ? 'Terminé' : ok ? 'Collecter' : 'Déjà collecté aujourd’hui') +
+              '</button></div>';
+          }
+        });
+        $("orders").innerHTML = h || '<p class="small">Aucune commande pour le moment.</p>';
+
+        $("mlist").innerHTML = M.map(function(m) {
+          var d = S.mdone.indexOf(m.lv) > -1;
+          var ok = S.friends >= m.need && !d;
+          var pc = Math.min(100, S.friends / m.need * 100);
+          return '<div class="mis"><b>Lv' + m.lv + '</b> : Invitez ' + m.need + ' amis à jouer pour recevoir : <b>' + fmt(m.r) + ' FCFA</b>' +
+            '<div class="bar"><i style="width:' + pc + '%"></i></div>' +
+            '<button class="b" onclick="claim(' + m.lv + ')"' + (ok ? '' : ' disabled') + '>' +
+            (d ? 'Récompense reçue' : ok ? 'Recevoir' : 'Verrouillé') +
+            '</button></div>';
+        }).join("");
+
+        $("hist").innerHTML = (Array.isArray(S.hist) ? S.hist : []).map(function(t) {
+          return '<div class="hist">' + t + '</div>';
+        }).join("") || '<p class="small">Aucun historique.</p>';
+
+        initMeAccountBox();
+        var pEl = document.getElementById("km7-me-pseudo");
+        if (pEl) pEl.textContent = S.pseudo || "Joueur";
+
+        cleanRealLabels();
+        if (shouldSync !== false) {
+          syncToSupabase().catch(function() {});
+        } else {
+          try {
+            localStorage.setItem("km7_tycoon_save", JSON.stringify(S));
+          } catch (e) {}
+        }
+      }
+
+      function openM(i) { closeM(); $(i).classList.add("on"); }
+      function closeM() { document.querySelectorAll(".ov").forEach(function(o) { o.classList.remove("on"); }); }
+
+      function cleanStr(str) {
+        if (typeof str !== "string") return str;
+        return str
+          .replace(/Produit\s+VIRTUEL/gi, "Produit")
+          .replace(/Pièces\s+Virtuelles?/gi, "FCFA")
+          .replace(/Pièces\s+réel(?:les?)?/gi, "FCFA")
+          .replace(/Pièces\s+de\s+Récompenses?/gi, "FCFA de Récompense")
+          .replace(/\s*\(démo\)/gi, "")
+          .replace(/\bvirtuel(?:le|s)?\b/gi, "réel")
+          .replace(/\bPièces\b/g, "FCFA");
+      }
+
+      function msg(t, b) {
+        $("msgT").textContent = cleanStr(t);
+        $("msgB").textContent = cleanStr(b);
+        openM("m-msg");
+        cleanRealLabels();
+      }
+
+      async function buy(i) {
+        var p = P[i];
+        if (!p) return;
+        S.own = normalizeOwn(S.own);
+        S.last = normalizeLast(S.last);
+        var maxQ = Number(p.quota) || 2;
+
+        if ((S.own[i] || 0) >= maxQ) {
+          msg("Achat", "Quota maximum (" + maxQ + ") atteint pour " + p.name + ".");
+          return;
+        }
+
+        if (!sb || !PLAYER_ID) {
+          msg("Connexion requise", "Connectez-vous pour acheter un produit.");
+          return;
+        }
+
+        try {
+          var fresh = await sb.from("players").select("bal, own, hist").eq("id", PLAYER_ID).maybeSingle();
+          if (fresh.error || !fresh.data) {
+            throw new Error(fresh.error ? fresh.error.message : "Impossible de lire le solde joueur.");
+          }
+
+          var soldeReel = Number(fresh.data.bal) || 0;
+          if (soldeReel < p.price) {
+            S.bal = soldeReel;
+            render(false);
+            msg("Solde insuffisant", "Votre solde est de " + fmt(soldeReel) + " FCFA (prix : " + fmt(p.price) + " FCFA).");
+            return;
+          }
+
+          var nouveauSolde = soldeReel - p.price;
+          var nextOwn = normalizeOwn(fresh.data.own || S.own);
+          nextOwn[i] = (nextOwn[i] || 0) + 1;
+
+          if (!Array.isArray(S.last[i])) S.last[i] = [];
+          S.last[i].push({ left: p.days, c: 0 });
+
+          S.bal = nouveauSolde;
+          S.own = nextOwn;
+          log("Achat " + p.name + " (−" + fmt(p.price) + " FCFA)");
+
+          await syncToSupabase({
+            bal: nouveauSolde,
+            own: nextOwn,
+            hist: S.hist
+          });
+
+          render(false);
+          msg("Achat réussi", p.name + " acheté ! Nouveau solde : " + fmt(nouveauSolde) + " FCFA.");
+        } catch (e) {
+          msg("Erreur d'achat", e.message || "Impossible de valider l'achat sur Supabase.");
+        }
+      }
+
+      function collect(i, k) {
+        var o = S.last[i][k];
+        if (!o || o.c === S.day || o.left <= 0) return;
+        o.c = S.day;
+        o.left--;
+        S.bal = (Number(S.bal) || 0) + P[i].d;
+        S.ben = (Number(S.ben) || 0) + P[i].d;
+        log("Collecte " + P[i].name + " (+" + fmt(P[i].d) + " FCFA)");
+        render(true);
+      }
+
+      function nextDay() { S.day++; render(true); }
+
+      function pointage() {
+        if (S.lastPt === S.day) { msg("Pointage", "Déjà pointé aujourd’hui en jeu. Revenez au jour suivant !"); return; }
+        S.lastPt = S.day;
+        S.bal = (Number(S.bal) || 0) + 2000;
+        S.ben = (Number(S.ben) || 0) + 2000;
+        log("Pointage (+2 000 FCFA)");
+        render(true);
+        msg("Pointage réussi", "+2 000 FCFA");
+      }
+
+      function invite() { S.friends++; log("Ami invité"); render(true); }
+
+      function claim(l) {
+        var m = M[l - 1];
+        if (!m || S.friends < m.need || S.mdone.indexOf(l) > -1) return;
+        S.mdone.push(l);
+        S.bal = (Number(S.bal) || 0) + m.r;
+        S.rw = (Number(S.rw) || 0) + m.r;
+        log("Mission Lv" + l + " (+" + fmt(m.r) + " FCFA)");
+        render(true);
+        msg("Mission Lv" + l, "+" + fmt(m.r) + " FCFA");
+      }
+
+      $("nav").addEventListener("click", function(e) {
+        var b = e.target.closest("button");
+        if (!b) return;
+        document.querySelectorAll("#nav button").forEach(function(x) { x.classList.toggle("on", x === b); });
+        document.querySelectorAll(".pg").forEach(function(p) { p.classList.toggle("on", p.id === "p-" + b.dataset.p); });
+        window.scrollTo(0, 0);
+      });
+
+      var nm = ["07X***", "05X***", "01X***", "27X***"];
+      var na = [52000, 18000, 30500, 12000, 75000];
+      function notif() {
+        $("notif").textContent = "+225 " + nm[Math.floor(Math.random() * nm.length)] + " a retiré " + fmt(na[Math.floor(Math.random() * na.length)]) + " FCFA";
+        cleanRealLabels();
+      }
+
+      load();
+      render(false);
+      notif();
+      setIn
+</script>
+  </body>
+</html>
+
