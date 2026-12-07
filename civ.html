@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TYCOON</title>
+<title>KM7 TYCOON</title>
 <style>
 :root{--red:#d6213f;--pink:#ff6f9c;--ink:#2b1320;--mut:#7a5566;--card:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
@@ -42,20 +42,20 @@ button{font:inherit;border:0;cursor:pointer}
 .small{font-size:12px;color:var(--mut)}
 </style></head><body>
 <div class="wrap">
-<div class="banner">JEU - on se fait- , de  l'argent en ligne</div>
-<h1>TYCOON</h1>
+<div class="banner">JEU  - RÉEL - Pièces  , argent réel</div>
+<h1>KM7 TYCOON</h1>
 
 <div class="pg on" id="p-home">
  <div class="card">
-  <div class="bal"><div>Dépôt Solde <b id="bal">0</b>Pièces</div><div>Bénéfice Solde <b id="ben">0</b>Pièces</div></div>
+  <div class="bal"><div>Dépôt Solde <b id="bal">0</b>Pièces</div><div>Bénéfice Solde Virtuel<b id="ben">0</b>Pièces</div></div>
   <div class="btns"><button class="b" onclick="openM('m-dep')">Dépôt </button><button class="b alt" onclick="openM('m-ret')">Retrait </button></div>
-  <div class="small" style="margin-top:8px;text-align:center">Jour en jeu : <b id="day">1</b> · <a href="#" onclick="nextDay();return false" style="color:var(--red);font-weight:700"</a></div>
+  <div class="small" style="margin-top:8px;text-align:center">Jour en jeu : <b id="day">1</b> · <a href="#" onclick="nextDay();return false" style="color:var(--red);font-weight:700">Jour suivant ▶</a></div>
  </div>
  <div class="notif" id="notif"></div>
  <div class="menu">
-  <button onclick="openM('m-dep')">Dépôt </button><button onclick="pointage()">Pointage</button><button onclick="openM('m-code')">Code Cadeau</button><button onclick="openM('m-ret')">Retrait </button><button onclick="document.getElementById('missions').scrollIntoView({behavior:'smooth'})">Missions</button>
+  <button onclick="openM('m-dep')">Dépôt Virtuel</button><button onclick="pointage()">Pointage</button><button onclick="openM('m-code')">Code Cadeau</button><button onclick="openM('m-ret')">Retrait </button><button onclick="document.getElementById('missions').scrollIntoView({behavior:'smooth'})">Missions</button>
  </div>
- <div class="card"><h2>Produits Virtuels</h2><div id="prods"></div></div>
+ <div class="card"><h2>Produits </h2><div id="prods"></div></div>
  <div class="card" id="missions"><h2>Missions</h2>
   <div style="background:#fff0f4;border-radius:12px;padding:10px;font-size:14px"><b>Ma progression</b><br><span id="fr">3</span> Amis invités dans le jeu<br><span id="rw">0</span> Pièces de Récompenses</div>
   <div id="mlist"></div>
@@ -66,7 +66,7 @@ button{font:inherit;border:0;cursor:pointer}
 
 <div class="pg" id="p-inv"><div class="card"><h2>Inviter</h2><p style="font-size:14px">Amis invités dans le jeu : <b id="fr2">3</b></p><button class="b" style="width:100%" onclick="invite()">Inviter un ami (démo)</button></div></div>
 
-<div class="pg" id="p-team"><div class="card"><h2>Équipe</h2><p style="font-size:14px">Membres de l’équipe virtuelle : <b id="fr3">3</b></p></div></div>
+<div class="pg" id="p-team"><div class="card"><h2>Équipe</h2><p style="font-size:14px">Membres de l’équipe  : <b id="fr3">3</b></p></div></div>
 
 <div class="pg" id="p-me"><div class="card"><h2>Me</h2>
  <div class="row"><span>Solde</span><b id="bal2"></b></div><div class="row"><span>Bénéfice</span><b id="ben2"></b></div>
@@ -77,9 +77,9 @@ button{font:inherit;border:0;cursor:pointer}
  <button class="on" data-p="home"><span>🏠</span>Accueil</button><button data-p="ord"><span>🧾</span>Commandes</button><button data-p="inv"><span>🤝</span>Inviter</button><button data-p="team"><span>👥</span>Équipe</button><button data-p="me"><span>👤</span>Me</button>
 </div>
 
-<div class="ov" id="m-dep"><div class="box"><h2>Dépôt </h2><label>Montant (Argent)</label><select id="depAmt"><option>1000</option><option>5000</option><option>10000</option></select><button class="b" style="width:100%" onclick="deposit()">Déposer</button><button class="b alt" style="width:100%;margin-top:8px" onclick="closeM()">Fermer</button></div></div>
-<div class="ov" id="m-code"><div class="box"><h2>Code Cadeau</h2><label>Entrez un code (essayez 05964)</label><input id="codeIn" placeholder="CODE"><button class="b" style="width:100%" onclick="useCode()">Valider</button><button class="b alt" style="width:100%;margin-top:8px" onclick="closeM()">Fermer</button></div></div>
-<div class="ov" id="m-ret"><div class="box"><h2>Portefeuille Virtuel</h2><label>Montant du retrait (Pièces)</label><select id="retAmt"><option>1000</option><option>2000</option><option>5000</option><option>10000</option></select><label>Numéro </label><input id="retNum" value="07 00 00 00 00" readonly><button class="b" style="width:100%" onclick="withdraw()">Retrait </button><button class="b alt" style="width:100%;margin-top:8px" onclick="closeM()">Fermer</button></div></div>
+<div class="ov" id="m-dep"><div class="box"><h2>Dépôt </h2><label>Montant (Pièces )</label><select id="depAmt"><option>1000</option><option>5000</option><option>10000</option></select><button class="b" style="width:100%" onclick="ouvrirPaiement('Dépôt')()">Déposer</button><button class="b alt" style="width:100%;margin-top:8px" onclick="closeM()">Fermer</button></div></div>
+<div class="ov" id="m-code"><div class="box"><h2>Code Cadeau</h2><label>Entrez un code (essayez KM7GIFT)</label><input id="codeIn" placeholder="CODE"><button class="b" style="width:100%" onclick="useCode()">Valider</button><button class="b alt" style="width:100%;margin-top:8px" onclick="closeM()">Fermer</button></div></div>
+<div class="ov" id="m-ret"><div class="box"><h2>Portefeuille </h2><label>Montant du retrait </label><select id="retAmt"><option>1000</option><option>2000</option><option>5000</option><option>10000</option></select><label>Numéro DEMO</label><input id="retNum" value="07 00 00 00 00" readonly><button class="b" style="width:100%" onclick="ouvrirPaiement('Retrait')()">Retrait </button><button class="b alt" style="width:100%;margin-top:8px" onclick="closeM()">Fermer</button></div></div>
 <div class="ov" id="m-msg"><div class="box" style="text-align:center"><h2 id="msgT"></h2><p id="msgB" style="font-size:14px"></p><button class="b" style="width:100%" onclick="closeM()">OK</button></div></div>
 
 <script>
@@ -96,11 +96,11 @@ function render(){
  $('bal').textContent=fmt(S.bal);$('ben').textContent=fmt(S.ben);$('bal2').textContent=fmt(S.bal)+' Pièces';$('ben2').textContent=fmt(S.ben)+' Pièces';
  $('day').textContent=S.day;$('rw').textContent=fmt(S.rw);
  ['fr','fr2','fr3'].forEach(function(i){$(i).textContent=S.friends});
- $('prods').innerHTML=P.map(function(p,i){return '<div class="card prod" style="box-shadow:none;border:1px solid #f3c2cf"><b>Produit  #'+p.n+'</b>'+(i==0?car():'')+'<div class="row"><span>Prix</span><b>'+fmt(p.price)+' Pièces </b></div><div class="row"><span>Récompense quotidienne</span><b>'+fmt(p.d)+' Pièces '+(i==0?' pendant 60 jours en jeu':'')+'</b></div><div class="row"><span>Total</span><b>'+fmt(p.tot)+' Pièces </b></div><div class="row"><span>Possédé</span><span class="cnt">'+S.own[i]+'/4</span></div><button class="b" style="width:100%" onclick="buy('+i+')"'+(S.own[i]>=4?' disabled':'')+'>ACHETER </button></div>'}).join('');
+ $('prods').innerHTML=P.map(function(p,i){return '<div class="card prod" style="box-shadow:none;border:1px solid #f3c2cf"><b>Produit  #'+p.n+'</b>'+(i==0?car():'')+'<div class="row"><span>Prix</span><b>'+fmt(p.price)+' Pièces Virtuelles</b></div><div class="row"><span>Récompense quotidienne</span><b>'+fmt(p.d)+' Pièces Virtuelles'+(i==0?' pendant 60 jours en jeu':'')+'</b></div><div class="row"><span>Total</span><b>'+fmt(p.tot)+' Pièces Virtuelles</b></div><div class="row"><span>Possédé</span><span class="cnt">'+S.own[i]+'/4</span></div><button class="b" style="width:100%" onclick="buy('+i+')"'+(S.own[i]>=4?' disabled':'')+'>ACHETER avec Pièces </button></div>'}).join('');
  var h='';
  P.forEach(function(p,i){for(var k=0;k<S.own[i];k++){var o=S.last[i][k]||{left:60,c:0};var ok=o.c!==S.day&&o.left>0;h+='<div class="mis"><b>Produit  #'+p.n+'</b> (n°'+(k+1)+')<br>Reste : '+o.left+' jours en jeu · +'+fmt(p.d)+'/jour<button class="b" onclick="collect('+i+','+k+')"'+(ok?'':' disabled')+'>'+(o.left<=0?'Terminé':ok?'Collecter':'Déjà collecté aujourd’hui')+'</button></div>'}});
  $('orders').innerHTML=h||'<p class="small">Aucune commande pour le moment.</p>';
- $('mlist').innerHTML=M.map(function(m){var d=S.mdone.indexOf(m.lv)>-1,ok=S.friends>=m.need&&!d,pc=Math.min(100,S.friends/m.need*100);return '<div class="mis"><b>Lv'+m.lv+'</b> : Invitez '+m.need+' amis à jouer pour recevoir : <b>'+fmt(m.r)+' Pièces </b><div class="bar"><i style="width:'+pc+'%"></i></div><button class="b" onclick="claim('+m.lv+')"'+(ok?'':' disabled')+'>'+(d?'Récompense reçue':ok?'Recevoir':'Verrouillé')+'</button></div>'}).join('');
+ $('mlist').innerHTML=M.map(function(m){var d=S.mdone.indexOf(m.lv)>-1,ok=S.friends>=m.need&&!d,pc=Math.min(100,S.friends/m.need*100);return '<div class="mis"><b>Lv'+m.lv+'</b> : Invitez '+m.need+' amis à jouer pour recevoir : <b>'+fmt(m.r)+' Pièces Virtuelles</b><div class="bar"><i style="width:'+pc+'%"></i></div><button class="b" onclick="claim('+m.lv+')"'+(ok?'':' disabled')+'>'+(d?'Récompense reçue':ok?'Recevoir':'Verrouillé')+'</button></div>'}).join('');
  $('hist').innerHTML=S.hist.map(function(t){return '<div class="hist">'+t+'</div>'}).join('')||'<p class="small">Aucun historique.</p>';
  save();
 }
@@ -111,16 +111,16 @@ function buy(i){var p=P[i];if(S.own[i]>=4)return;if(S.bal<p.price){msg('Solde in
  S.bal-=p.price;S.own[i]++;S.last[i].push({left:60,c:0});log('Achat Produit #'+p.n+' (−'+fmt(p.price)+')');render()}
 function collect(i,k){var o=S.last[i][k];if(!o||o.c===S.day||o.left<=0)return;o.c=S.day;o.left--;S.bal+=P[i].d;S.ben+=P[i].d;log('Collecte Produit #'+P[i].n+' (+'+fmt(P[i].d)+')');render()}
 function nextDay(){S.day++;render()}
-function pointage(){if(S.lastPt===S.day){msg('Pointage','Déjà pointé aujourd’hui en jeu. Revenez au jour suivant !');return}S.lastPt=S.day;S.bal+=60;S.ben+=60;log('Pointage (+60)');render();msg('Pointage réussi','+60 FCFA')}
-function useCode(){var c=$('codeIn').value.trim().toUpperCase();if(c==='KM7GIFT'&&!S.code){S.code=1;S.bal+=250;log('Code cadeau (+250)');render();msg('Code Cadeau','+250 Pièces !')}else msg('Code Cadeau',c==='05964,CIV225'?'Code déjà utilisé.':'Code invalide.');$('codeIn').value=''}
-function deposit(){var a=+$('depAmt').value;S.bal+=a;log('Dépôt virtuel (+'+fmt(a)+')');render();msg('Dépôt ','+'+fmt(a)+' Argent ajoutées')}
-function withdraw(){var a=+$('retAmt').value;if(S.bal<a){msg('Solde insuffisant','Votre solde est de '+fmt(S.bal)+' Pièces.');return}S.bal-=a;log('Retrait virtuel (−'+fmt(a)+')');render();msg('Retrait Virtuel DEMO réussi','Fictif, juste pour s’amuser. Nouveau solde : '+fmt(S.bal)+' Pièces.')}
-function invite(){S.friends++;log('Ami invité ;render()}
-function claim(l){var m=M[l-1];if(S.friends<m.need||S.mdone.indexOf(l)>-1)return;S.mdone.push(l);S.bal+=m.r;S.rw+=m.r;log('Mission Lv'+l+' (+'+fmt(m.r)+')');render();msg('Mission Lv'+l,'+'+fmt(m.r)+' Pièces ')}
+function pointage(){if(S.lastPt===S.day){msg('Pointage','Déjà pointé aujourd’hui en jeu. Revenez au jour suivant !');return}S.lastPt=S.day;S.bal+=2000;S.ben+=2000;log('Pointage (+2 000)');render();msg('Pointage réussi','+2 000 Pièces Virtuelles')}
+function useCode(){var c=$('codeIn').value.trim().toUpperCase();if(c==='KM7GIFT'&&!S.code){S.code=1;S.bal+=500;log('Code cadeau (+500)');render();msg('Code Cadeau','+500 Pièces  !')}else msg('Code Cadeau',c==='KM7GIFT'?'Code déjà utilisé.':'Code invalide.');$('codeIn').value=''}
+function deposit(){var a=+$('depAmt').value;S.bal+=a;log('Dépôt  (+'+fmt(a)+')');render();msg('Dépôt  DEMO','+'+fmt(a)+' Pièces Virtuelles ajoutées. Fictif !')}
+function withdraw(){var a=+$('retAmt').value;if(S.bal<a){msg('Solde insuffisant','Votre solde est de '+fmt(S.bal)+' Pièces.');return}S.bal-=a;log('Retrait virtuel (−'+fmt(a)+')');render();msg('Retrait  réussi','. Nouveau solde : '+fmt(S.bal)+' Argent.')}
+function invite(){S.friends++;log('Ami invité (réel)');render()}
+function claim(l){var m=M[l-1];if(S.friends<m.need||S.mdone.indexOf(l)>-1)return;S.mdone.push(l);S.bal+=m.r;S.rw+=m.r;log('Mission Lv'+l+' (+'+fmt(m.r)+')');render();msg('Mission Lv'+l,'+'+fmt(m.r)+' Argent réel 💰')}
 $('nav').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;document.querySelectorAll('.nav button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.pg').forEach(function(p){p.classList.toggle('on',p.id==='p-'+b.dataset.p)});window.scrollTo(0,0)});
-var nm=['67X***','69X***','65X***','66X***'],na=[5200,18000,30500,12000,7500,4000];
-function notif(){$('notif').textContent='+225 '+nm[Math.floor(Math.random()*4)]+' a retiré '+fmt(na[Math.floor(Math.random()*5)])+' Pièces Virtuelles - DEMO'}
-load();render();notif();setInterval(notif,4000 minimum);
+var nm=['67X***','69X***','65X***','66X***'],na=[52000,18000,30500,12000,75000];
+function notif(){$('notif').textContent='+225 , 2 '+nm[Math.floor(Math.random()*4)]+' a retiré '+fmt(na[Math.floor(Math.random()*5)])+' Argent réel 💰- DEMO'}
+load();render();notif();setInterval(notif,5000);
 function ouvrirPaiement(action){
   document.getElementById('titrePaiement').innerText = action;
   document.getElementById('fenetrePaiement').style.display = "flex";
@@ -136,36 +136,14 @@ function choisirPaiement(methode){
     fermerPaiement();
   }
 }
-</script>function choisirPaiement(methode){
-  let mesNumeros = {
-    'Orange': '0799090168',
-    'Moov': '0101571086',
-    'MTN': '0596457293',
-    'Wave': '0596457293'
-  };
-
-  if(methode === 'Wave' && window.typeAction == 'Dépôt'){
-    let montant = prompt("Combien tu veux déposer avec Wave ?");
-    if(montant){
-      let lienWave = "https://pay.wave.com/m/M_ci_QdDEQOUYyd-3/c/ci/?amount=" + montant;
-      window.location.href = lienWave;
-    }
-    return;
-  }
-
-  let monNumero = mesNumeros[methode];
-  if(window.typeAction == 'Dépôt'){
-    let montant = prompt("Combien tu veux déposer avec " + methode + " ?");
-    if(montant){
-      alert("Pour déposer " + montant + "F avec " + methode + " :\n\n1. Envoie " + montant + "F au numéro : " + monNumero + "\n2. Envoie le code à l'admin sur WhatsApp");
-      fermerPaiement();
-    }
-  } else {
-    let numeroJoueur = prompt("Entre ton numéro " + methode + " pour recevoir ton retrait :");
-    let montant = prompt("Combien tu veux retirer ?");
-    if(numeroJoueur && montant){
-      alert("Retrait de " + montant + "F demandé sur " + methode + " : " + numeroJoueur);
-      fermerPaiement();
-    }
-  }
-}</script></body></html> 
+</script><div id="fenetrePaiement" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:999; justify-content:center; align-items:center;">
+<div style="background:#111; padding:20px; border-radius:15px; width:90%; max-width:350px; text-align:center; border:2px solid gold;">
+<h2 id="titrePaiement" style="color:gold;">Dépôt</h2>
+<p style="color:white;">Choisis ton mode de paiement :</p>
+<button onclick="choisirPaiement('Orange')" style="width:100%; padding:12px; margin:5px; background:orange; color:black; font-weight:bold; border-radius:10px;">Orange Money</button>
+<button onclick="choisirPaiement('Moov')" style="width:100%; padding:12px; margin:5px; background:blue; color:white; font-weight:bold; border-radius:10px;">Moov Money</button>
+<button onclick="choisirPaiement('MTN')" style="width:100%; padding:12px; margin:5px; background:yellow; color:black; font-weight:bold; border-radius:10px;">MTN MoMo</button>
+<button onclick="choisirPaiement('Wave')" style="width:100%; padding:12px; margin:5px; background:#1dc7ff; color:white; font-weight:bold; border-radius:10px;">Wave</button>
+<button onclick="fermerPaiement()" style="width:100%; padding:10px; margin-top:10px; background:red; color:white; border-radius:10px;">Fermer</button>
+</div>
+</div></body></html>
