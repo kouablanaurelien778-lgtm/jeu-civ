@@ -1,147 +1,350 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TYCOON</title>
-<style>
-:root{--red:#d6213f;--pink:#ff6f9c;--ink:#2b1320;--mut:#7a5566;--card:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,var(--red),var(--pink));background-attachment:fixed;color:var(--ink);min-height:100vh;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
-.wrap{max-width:480px;margin:0 auto;padding:10px}
-.banner{background:#fff3b0;color:#6b1020;font-weight:700;font-size:12px;text-align:center;padding:8px;border-radius:10px;margin-bottom:10px}
-.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 4px 14px rgba(80,0,30,.2)}
-h1{color:#fff;text-align:center;margin:4px 0 10px;font-size:24px;letter-spacing:1px}
-h2{margin:0 0 10px;font-size:17px;color:var(--red)}
-.bal{display:flex;gap:8px}.bal div{flex:1;background:#fff0f4;border-radius:12px;padding:10px;text-align:center;font-size:12px;color:var(--mut)}
-.bal b{display:block;font-size:20px;color:var(--red)}
-.btns{display:flex;gap:8px;margin-top:10px}
-button{font:inherit;border:0;cursor:pointer}
-.b{flex:1;background:linear-gradient(90deg,var(--red),var(--pink));color:#fff;font-weight:700;padding:11px 8px;border-radius:12px;font-size:14px}
-.b:disabled{opacity:.45}
-.b.alt{background:#fff;color:var(--red);border:2px solid var(--red)}
-.notif{background:#fff;border-radius:12px;padding:8px 12px;font-size:12px;margin-bottom:12px;border-left:5px solid var(--red);min-height:34px}
-.menu{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}
-.menu button{flex:0 0 auto;background:#fff;color:var(--red);font-weight:700;padding:9px 13px;border-radius:20px;font-size:13px}
-.prod img,.prod svg{width:100%;height:auto;border-radius:12px;background:#ffe3ea;display:block}
-.row{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}
-.cnt{background:#ffe3ea;color:var(--red);font-weight:700;border-radius:10px;padding:2px 10px}
-.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -3px 12px rgba(0,0,0,.18);z-index:5}
-.nav button{flex:1;background:none;color:var(--mut);font-size:12px;padding:6px 0}
-.nav button span{display:block;font-size:20px}
-.nav button.on{color:var(--red);font-weight:700}
-.mis{border:1px solid #f3c2cf;border-radius:12px;padding:10px;margin-top:8px;font-size:13px}
-.mis .b{margin-top:8px;width:100%}
-.bar{height:8px;background:#ffe3ea;border-radius:6px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--red)}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
-.ov.on{display:flex}
-.box{background:#fff;border-radius:18px;padding:18px;width:100%;max-width:380px}
-.box input,.box select{width:100%;padding:11px;border:2px solid #f3c2cf;border-radius:10px;font:inherit;margin:6px 0 10px}
-.box label{font-size:13px;color:var(--mut)}
-.hist{font-size:13px;border-bottom:1px solid #f6dce4;padding:6px 0;display:flex;justify-content:space-between;gap:8px}
-.pg{display:none}.pg.on{display:block}
-.small{font-size:12px;color:var(--mut)}
-</style></head><body>
-<div class="wrap">
-<div class="banner">JEU  - RÉEL - Pièces  , argent réel</div>
-<h1>TYCOON</h1>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>CIV</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+      :root{--blue:#1682d6;--blue2:#0e67b8;--bg:#eaf6ff;--grid:rgba(22,130,214,.09);--card:#ffffff;--ink:#13293d;--muted:#5c768d;--line:#d6eaf8;--green:#10b981;--green2:#059669;--red:#ef4444}
+      *{box-sizing:border-box}
+      html,body{margin:0;padding:0;overflow-x:hidden}
+      body{
+        font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+        background-color:var(--bg);
+        background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
+        background-size:22px 22px;
+        color:var(--ink);
+        padding-bottom:84px
+      }
+      .wrap{max-width:480px;margin:0 auto;padding:12px}
+      .banner{background:linear-gradient(135deg,var(--blue),var(--blue2));border-radius:16px;padding:12px 14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(14,103,184,.18)}
+      .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 4px 14px rgba(19,41,61,.05)}
+      h1{color:#fff;text-align:center;margin:0;font-size:18px;letter-spacing:.3px}
+      h2{margin:0 0 10px;font-size:16px;color:var(--ink);display:flex;align-items:center;gap:8px}
+      h2::before{content:"";width:4px;height:16px;border-radius:4px;background:var(--bleu);display:inline-block}
+      .bal{display:flex;gap:8px}
+      .bal>div{flex:1;background:#f4faff;border:1px solid var(--line);border-radius:12px;padding:10px}
+      .bal b{display:block;font-size:16px;color:var(--blue2);margin-top:4px}
+      .btns{display:flex;gap:8px;margin-top:10px}
+      button{font-family:inherit;border:0;border-radius:12px;padding:11px 12px;font-weight:700;cursor:pointer;font-size:14px}
+      .b{flex:1;background:linear-gradient(180deg,#2596eb,var(--blue2));color:#fff;box-shadow:0 4px 12px rgba(14,103,184,.22)}
+      .b:disabled{opacity:.45}
+      .b.alt{background:#fff;color:var(--blue2);border:1.5px solid var(--blue);box-shadow:none}
+      .notif{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:13px;display:flex;align-items:center;gap:8px;box-shadow:0 3px 10px rgba(19,41,61,.04)}
+      .menu{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
+      .menu button{flex:1 0 66px;min-width:66px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--ink);box-shadow:0 3px 10px rgba(19,41,61,.04)}
+      .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+      .cnt{background:#e3f3ff;color:var(--blue2);border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700}
+      .nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;max-width:480px;margin:0 auto;box-shadow:0 -4px 16px rgba(19,41,61,.06);z-index:20}
+      .nav button{flex:1;background:none;border-radius:0;padding:8px 4px;font-size:11px;color:var(--muted)}
+      .nav button span{display:block;font-size:18px;margin-bottom:2px}
+      .nav button.on{color:var(--blue2)}
+      .mis{border:1px solid var(--line);background:#f9fcff;border-radius:12px;padding:10px;margin-bottom:8px}
+      .mis .b{margin-top:8px;width:100%}
+      .bar{height:8px;background:#dceefa;border-radius:999px;overflow:hidden;margin-top:6px}
+      .bar i{display:block;height:100%;background:linear-gradient(90deg,#2596eb,var(--blue2))}
+      .ov{position:fixed;inset:0;background:rgba(19,41,61,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+      .ov.on{display:flex}
+      .box{background:#fff;border-radius:16px;padding:16px;width:100%;max-width:380px;max-height:85vh;overflow:auto;color:var(--ink)}
+      .box input,.box select{width:100%;padding:10px;border:1px solid #c5dff2;border-radius:10px;margin-top:4px;font-size:14px}
+      .box label{font-size:13px;font-weight:600;display:block;margin-top:10px}
+      .hist{font-size:13px;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+      .pg{display:none}.pg.on{display:block}
+      .small{font-size:12px;color:var(--muted)}
 
-<div class="pg on" id="p-home">
- <div class="card">
-  <div class="bal"><div>Dépôt Solde <b id="bal">0</b>Pièces</div><div>Bénéfice Solde Virtuel<b id="ben">0</b>Pièces</div></div>
-  <div class="btns"><button class="b" onclick="openM('m-dep')">Dépôt </button><button class="b alt" onclick="openM('m-ret')">Retrait </button></div>
-  <div class="small" style="margin-top:8px;text-align:center">Jour en jeu : <b id="day">1</b> · <a href="#" onclick="nextDay();return false" style="color:var(--red);font-weight:700">Jour suivant ▶</a></div>
- </div>
- <div class="notif" id="notif"></div>
- <div class="menu">
-  <button onclick="openM('m-dep')">Dépôt Virtuel</button><button onclick="pointage()">Pointage</button><button onclick="openM('m-code')">Code Cadeau</button><button onclick="openM('m-ret')">Retrait </button><button onclick="document.getElementById('missions').scrollIntoView({behavior:'smooth'})">Missions</button>
- </div>
- <div class="card"><h2>Produits </h2><div id="prods"></div></div>
- <div class="card" id="missions"><h2>Missions</h2>
-  <div style="background:#fff0f4;border-radius:12px;padding:10px;font-size:14px"><b>Ma progression</b><br><span id="fr">3</span> Amis invités dans le jeu<br><span id="rw">0</span> Pièces de Récompenses</div>
-  <div id="mlist"></div>
- </div>
+      /* Cartes produits */
+      .p-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px;box-shadow:0 4px 12px rgba(19,41,61,.05)}
+      .p-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+      .p-brand{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#15803d;line-height:1.1}
+      .p-flag{display:inline-flex;border-radius:4px;overflow:hidden;border:1px solid #e5e7eb}
+      .p-flag i{display:block;width:6px;height:16px}
+      .p-quota{background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;white-space:nowrap}
+      .p-body{display:flex;gap:12px;align-items:flex-start}
+      .p-media{width:96px;height:96px;flex:0 0 96px;border-radius:12px;overflow:hidden;background:#f4faff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative}
+      .p-media img{width:100%;height:100%;object-fit:cover;display:block}
+      .p-info{flex:1;min-width:0}
+      .p-title{font-size:16px;font-weight:800;color:#111827;margin:0 0 6px 0;line-height:1.25}
+      .p-cycle{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#16a34a;margin-bottom:8px;flex-wrap:wrap}
+      .p-cycle span.days{background:#f0fdf4;border:1px solid #bbf7d0;padding:2px 7px;border-radius:8px;color:#15803d}
+      .p-stats{display:flex;justify-content:space-between;gap:8px;margin-top:4px}
+      .p-stat{flex:1;min-width:0}
+      .p-stat b{display:block;font-size:15px;font-weight:800;color:#10b981;line-height:1.2}
+      .p-stat small{display:block;font-size:11px;color:#6b7280;margin-top:2px}
+      .p-buy{width:100%;margin-top:12px;padding:12px 14px;border-radius:999px;background:linear-gradient(90deg,#10b981,#0d9488);color:#fff;font-size:15px;font-weight:700;box-shadow:0 4px 12px rgba(16,185,129,.22)}
+      .p-buy:disabled{background:#9ca3af;box-shadow:none;opacity:.75}
+    </style>
+  </head>
+  <body>
+    <div id="auth-screen" style="position:fixed;inset:0;background:#f4f4f4;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;font-family:sans-serif">
+      <div style="width:100%;max-width:380px">
+        <h2 style="text-align:center;color:#d62839;margin-bottom:24px">CIV</h2>
+        <div style="background:#fff;border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:10px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.05)">
+          <span style="font-weight:600;color:#222">📱 +225</span>
+          <input id="auth-phone" type="tel" placeholder="Numéro de téléphone" style="border:none;outline:none;font-size:16px;width:100%" />
+        </div>
+        <div style="background:#fff;border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:10px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.05)">
+          <span>🔒</span>
+          <input id="auth-pass" type="password" placeholder="Mot de passe" style="border:none;outline:none;font-size:16px;width:100%" />
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#444;margin-bottom:22px">
+          <label style="display:flex;align-items:center;gap:6px">
+            <input id="auth-rem" type="checkbox" checked />
+            Souviens-toi
+          </label>
+          <span style="color:#666">Mot de passe oublié ?</span>
+        </div>
+        <p id="auth-msg" style="color:#d62839;font-size:13px;text-align:center;min-height:18px;margin-bottom:10px"></p>
+        <button onclick="loginPlayer()" style="width:100%;padding:15px;border:none;border-radius:12px;background:linear-gradient(90deg,#12b86a,#15b097);color:#fff;font-size:17px;font-weight:600;margin-bottom:14px;cursor:pointer">
+          Se connecter
+        </button>
+        <button onclick="registerPlayer()" style="width:100%;padding:14px;border:2px solid #f06565;border-radius:12px;background:#fff;color:#f06565;font-size:17px;font-weight:600;cursor:pointer">
+          S'inscrire
+        </button>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="banner">
+        <div style="display:flex;align-items:center;gap:10px;justify-content:center">
+          <span style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.22);display:inline-flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:13px">CIV</span>
+          <h1>CIV</h1>
+        </div>
+      </div>
+
+      <div class="pg on" id="p-home">
+        <div class="card">
+          <div class="bal">
+            <div>
+              Dépôt Solde
+              <b id="bal">0</b>
+              FCFA
+            </div>
+            <div>
+              Revenus total
+              <b id="ben">0</b>
+              FCFA
+            </div>
+          </div>
+          <div class="btns">
+            <button class="b" onclick="openM('m-dep')">Dépôt</button>
+            <button class="b alt" onclick="openM('m-ret')">Retrait</button>
+          </div>
+          <div class="small" style="margin-top:8px;text-align:center">
+            Jour en jeu : <b id="day">1</b> · <span style="color:var(--muted)">Auto 24h</span>
+          </div>
+        </div>
+
+        <div class="notif" id="notif"></div>
+
+        <div class="menu">
+          <button onclick="openM('m-dep')"><span>💳</span>Dépôt</button>
+          <button onclick="pointage()"><span>📅</span>Pointage</button>
+          <button onclick="openM('m-code')"><span>🎁</span>Code Cadeau</button>
+          <button onclick="openM('m-ret')"><span>💸</span>Retrait</button>
+          <button onclick="document.getElementById('missions').scrollIntoView({behavior:'smooth'})"><span>🎯</span>Missions</button>
+        </div>
+
+        <div class="card">
+          <h2>Produits électroménagers</h2>
+          <div id="prods"></div>
+        </div>
+
+        <div class="card" id="missions">
+          <h2>Missions</h2>
+          <div style="background:#f0f8ff;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:14px">
+            <b>Ma progression</b><br />
+            <span id="fr">3</span> Amis invités dans le jeu<br />
+            <span id="rw">0</span> Pièces de Récompenses
+          </div>
+          <div id="mlist"></div>
+        </div>
+      </div>
+
+      <div class="pg" id="p-ord">
+        <div class="card">
+          <h2>Mes Commandes</h2>
+          <div id="orders"></div>
+        </div>
+      </div>
+
+      <div class="pg" id="p-inv">
+        <div class="card">
+          <h2>Inviter des amis</h2>
+          <p style="font-size:14px">
+            Amis inscrits via ton lien :
+            <b id="fr2">0</b>
+          </p>
+          <p class="small">Partage ton lien à tes contacts. Le compteur augmente uniquement quand un ami s'inscrit réellement avec ton lien.</p>
+          <input id="refLinkBox" readonly onclick="this.select()" style="width:100%;padding:11px;border:2px solid #c5dff2;border-radius:10px;font-size:13px;margin:8px 0 12px;background:#f4faff;color:#13293d" />
+          <div class="btns" style="flex-direction:column;gap:8px">
+            <button type="button" class="b" style="background:#25D366" onclick="shareInvite('whatsapp')">Partager sur WhatsApp</button>
+            <button type="button" class="b" style="background:#0088cc" onclick="shareInvite('telegram')">Partager sur Telegram</button>
+            <button type="button" class="b alt" onclick="copyInviteLink()">Copier le lien d'invitation</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pg" id="p-team">
+        <div class="card">
+          <h2>Équipe</h2>
+          <p style="font-size:14px">
+            Membres de l’équipe :
+            <b id="fr3">3</b>
+          </p>
+        </div>
+      </div>
+
+      <div class="pg" id="p-me">
+        <div class="card">
+          <h2>Me</h2>
+          <div class="row">
+            <span>Solde</span>
+            <b id="bal2"></b>
+          </div>
+          <div class="row">
+            <span>Bénéfice</span>
+            <b id="ben2"></b>
+          </div>
+          <h2 style="margin-top:14px">Historique</h2>
+          <div id="hist"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav" id="nav">
+      <button class="on" data-p="home"><span>🏠</span>Accueil</button>
+      <button data-p="ord"><span>🧾</span>Commandes</button>
+      <button data-p="inv"><span>🤝</span>Inviter</button>
+      <button data-p="team"><span>👥</span>Équipe</button>
+      <button data-p="me"><span>👤</span>Me</button>
+    </div>
+
+    <div class="ov" id="m-dep">
+      <div id="depot-wave-box" style="background:#ffffff;color:#111827;border-radius:16px;padding:18px;max-width:420px;width:100%;margin:auto;font-family:system-ui,-apple-system,sans-serif;">
+        <h2 style="margin:0 0 12px 0;font-size:22px;font-weight:700;color:#991b1b;">Dépôt réel</h2>
+        <p style="text-align:center;margin:0 0 14px 0;font-size:15px;color:#374151;">Entre ton numéro et le montant</p>
+        <input id="depPhone" type="tel" inputmode="tel" placeholder="Numéro ex: 07 07 07 07 07" style="width:100%;box-sizing:border-box;padding:13px 14px;margin-bottom:12px;border:2px solid #111827;border-radius:10px;font-size:16px;color:#111827;background:#ffffff;outline:none;" />
+        <input id="depAmt" type="number" inputmode="numeric" min="100" step="1" placeholder="Montant ex: 3000" style="width:100%;box-sizing:border-box;padding:13px 14px;margin-bottom:16px;border:1.5px solid #d1d5db;border-radius:10px;font-size:16px;color:#111827;background:#ffffff;outline:none;" />
+        <p style="text-align:center;margin:0 0 10px 0;font-size:15px;color:#374151;">Choisis le réseau :</p>
+        <button id="btnReseauWave" type="button" onclick="selectionnerReseauWave()" style="width:100%;padding:13px;border:none;border-radius:10px;background:#0ea5e9;color:#ffffff;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:8px;">Wave</button>
+        <p id="depReseauStatut" style="text-align:center;margin:0 0 14px 0;font-size:14px;font-weight:600;color:#0284c7;">Réseau sélectionné : Wave</p>
+        <button id="btnConfirmerDepotWave" type="button" onclick="confirmerDepotWave()" style="width:100%;padding:13px;border:none;border-radius:10px;background:#15803d;color:#ffffff;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:10px;">Confirmer le dépôt</button>
+        <button type="button" onclick="closeM()" style="width:100%;padding:12px;border:1.5px solid #e11d48;border-radius:10px;background:#ffffff;color:#be123c;font-size:16px;font-weight:700;cursor:pointer;">Fermer</button>
+      </div>
+    </div>
+
+    <div class="ov" id="m-code">
+  <div class="box">
+    <h2>Code Cadeau</h2>
+    <p style="font-size:13px;color:#555;margin:0 0 10px 0;">
+      Rejoins notre chaîne WhatsApp pour récupérer un code cadeau mystère et tenter de décrocher un bonus surprise (1 utilisation par joueur).
+    </p>
+    <a href="https://whatsapp.com/channel/0029VbEgvsf9mrGXKPCLuG1O" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;background:#25D366;color:#ffffff;font-weight:bold;text-decoration:none;padding:10px 12px;border-radius:8px;margin-bottom:12px;">
+      Rejoindre la chaîne WhatsApp
+    </a>
+    <label for="codeIn">Entrez votre code cadeau</label>
+    <input id="codeIn" placeholder="Ex : CIV..." />
+    <button class="b" style="width:100%" onclick="useCode()">Valider</button>
+    <button class="b alt" style="width:100%;margin-top:8px" onclick="closeM()">Fermer</button>
+  </div>
 </div>
 
-<div class="pg" id="p-ord"><div class="card"><h2>Mes Commandes</h2><div id="orders"></div></div></div>
+    <div class="ov" id="m-ret">
+      <div id="retrait-wave-box" style="background:#ffffff;color:#111827;border-radius:16px;padding:18px;max-width:420px;width:100%;margin:auto;font-family:system-ui,-apple-system,sans-serif;">
+        <h2 style="margin:0 0 12px 0;font-size:22px;font-weight:700;color:#991b1b;">Portefeuille</h2>
+        <label for="retAmt" style="display:block;margin:0 0 6px 0;font-size:15px;font-weight:600;color:#374151;">Montant du retrait (FCFA)</label>
+        <input id="retAmt" type="number" inputmode="numeric" min="100" step="1" placeholder="Ex: 3000" style="width:100%;box-sizing:border-box;padding:13px 14px;margin-bottom:14px;border:1.5px solid #d1d5db;border-radius:10px;font-size:16px;color:#111827;background:#ffffff;outline:none;" />
+        <label for="retPhone" style="display:block;margin:0 0 6px 0;font-size:15px;font-weight:600;color:#374151;">Numéro Wave</label>
+        <input id="retPhone" type="tel" inputmode="tel" value="+225" placeholder="+225 07 07 07 07 07" style="width:100%;box-sizing:border-box;padding:13px 14px;margin-bottom:16px;border:1.5px solid #d1d5db;border-radius:10px;font-size:16px;color:#111827;background:#ffffff;outline:none;" />
+        <button id="btnConfirmerRetraitWave" type="button" onclick="confirmerRetraitWave()" style="width:100%;padding:13px;border:none;border-radius:10px;background:linear-gradient(90deg,#be123c,#f43f5e);color:#ffffff;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:10px;">Retrait réel</button>
+        <button type="button" onclick="closeM()" style="width:100%;padding:12px;border:1.5px solid #e11d48;border-radius:10px;background:#ffffff;color:#be123c;font-size:16px;font-weight:700;cursor:pointer;">Fermer</button>
+      </div>
+    </div>
 
-<div class="pg" id="p-inv"><div class="card"><h2>Inviter</h2><p style="font-size:14px">Amis invités dans le jeu : <b id="fr2">3</b></p><button class="b" style="width:100%" onclick="invite()">Inviter un ami </button></div></div>
+    <div class="ov" id="m-msg">
+      <div class="box" style="text-align:center">
+        <h2 id="msgT"></h2>
+        <p id="msgB" style="font-size:14px"></p>
+        <button class="b" style="width:100%" onclick="closeM()">OK</button>
+      </div>
+    </div>
 
-<div class="pg" id="p-team"><div class="card"><h2>Équipe</h2><p style="font-size:14px">Membres de l’équipe  : <b id="fr3">3</b></p></div></div>
+    <script>
+      var SUPABASE_URL = "https://qksvjlpknpehppgjdojt.supabase.co";
+      var SUPABASE_KEY = "sb_publishable_aLYjZz0cQuc2b2pQgmzK0Q_lisjzfoQ";
+      var sb = (window.supabase && window.supabase.createClient)
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+        : null;
+      var PLAYER_ID = null;
+      try {
+        PLAYER_ID = localStorage.getItem("km7_player_id") || localStorage.getItem("km7_pid") || null;
+        if (PLAYER_ID) localStorage.setItem("km7_player_id", PLAYER_ID);
+      } catch (e) {}
 
-<div class="pg" id="p-me"><div class="card"><h2>Me</h2>
- <div class="row"><span>Solde</span><b id="bal2"></b></div><div class="row"><span>Bénéfice</span><b id="ben2"></b></div>
- <h2 style="margin-top:14px">Historique</h2><div id="hist"></div></div></div>
-</div>
-
-<div class="nav" id="nav">
- <button class="on" data-p="home"><span>🏠</span>Accueil</button><button data-p="ord"><span>🧾</span>Commandes</button><button data-p="inv"><span>🤝</span>Inviter</button><button data-p="team"><span>👥</span>Équipe</button><button data-p="me"><span>👤</span>Me</button>
-</div>
-
-<div class="ov" id="m-dep"><div class="box"><h2>Dépôt </h2><label>Montant (Pièces )</label><select id="depAmt"><option>1000</option><option>5000</option><option>10000</option></select><button class="b" style="width:100%" onclick="ouvrirPaiement('Dépôt')()">Déposer</button><button class="b alt" style="width:100%;margin-top:8px" onclick="closeM()">Fermer</button></div></div>
-<div class="ov" id="m-code"><div class="box"><h2>Code Cadeau</h2><label>Entrez un code ()</label><input id="codeIn" placeholder="CODE"><button class="b" style="width:100%" onclick="useCode()">Valider</button><button class="b alt" style="width:100%;margin-top:8px" onclick="closeM()">Fermer</button></div></div>
-<div class="ov" id="m-ret"><div class="box"><h2>Portefeuille </h2><label>Montant du retrait </label><select id="retAmt"><option>1500</option><option4000</option><option>5000</option><option>10000</option></select><label>Numéro </label><input id="retNum" value="07 00 00 00 00" readonly><button class="b" style="width:100%" onclick="ouvrirPaiement('Retrait')()">Retrait </button><button class="b alt" style="width:100%;margin-top:8px" onclick="closeM()">Fermer</button></div></div>
-<div class="ov" id="m-msg"><div class="box" style="text-align:center"><h2 id="msgT"></h2><p id="msgB" style="font-size:14px"></p><button class="b" style="width:100%" onclick="closeM()">OK</button></div></div>
-
-<script>
-var P=[{n:1,price:4000,d:1000,tot:60000},{n:2,price:7000,d:1750,tot:105000}];
-var M=[{lv:1,need:3,r:1000},{lv:2,need:10,r:3000},{lv:3,need:30,r:8000}];
-var S={bal:4580,ben:0,day:1,own:[0,0],last:[[],[]],friends:3,rw:0,mdone:[],lastPt:0,code:0,hist:[]};
-function load(){try{var t=localStorage.getItem('km7tycoon');if(t)S=Object.assign(S,JSON.parse(t))}catch(e){}}
-function save(){try{localStorage.setItem('tycoon',JSON.stringify(S))}catch(e){}}
-function $(i){return document.getElementById(i)}
-function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
-function log(t){S.hist.unshift('Jour '+S.day+' · '+t);S.hist=S.hist.slice(0,40)}
-function car(){return '<svg viewBox="0 0 320 140"><rect width="320" height="140" fill="#ffe3ea"/><path d="M40 95l24-34c4-6 10-9 17-9h110c8 0 15 3 20 9l30 34c10 2 18 8 18 18v6H22v-6c0-9 8-16 18-18z" fill="#d6213f"/><path d="M82 60h54v32H66zM146 60h42l26 32h-68z" fill="#bfe7ff"/><circle cx="90" cy="118" r="20" fill="#222"/><circle cx="90" cy="118" r="9" fill="#ccc"/><circle cx="230" cy="118" r="20" fill="#222"/><circle cx="230" cy="118" r="9" fill="#ccc"/></svg>'}
-function render(){
- $('bal').textContent=fmt(S.bal);$('ben').textContent=fmt(S.ben);$('bal2').textContent=fmt(S.bal)+' Pièces';$('ben2').textContent=fmt(S.ben)+' Pièces';
- $('day').textContent=S.day;$('rw').textContent=fmt(S.rw);
- ['fr','fr2','fr3'].forEach(function(i){$(i).textContent=S.friends});
- $('prods').innerHTML=P.map(function(p,i){return '<div class="card prod" style="box-shadow:none;border:1px solid #f3c2cf"><b>Produit  #'+p.n+'</b>'+(i==0?car():'')+'<div class="row"><span>Prix</span><b>'+fmt(p.price)+' Pièces </b></div><div class="row"><span>Récompense quotidienne</span><b>'+fmt(p.d)+' Pièces Virtuelles'+(i==0?' pendant 60 jours en jeu':'')+'</b></div><div class="row"><span>Total</span><b>'+fmt(p.tot)+' Pièces </b></div><div class="row"><span>Possédé</span><span class="cnt">'+S.own[i]+'/4</span></div><button class="b" style="width:100%" onclick="buy('+i+')"'+(S.own[i]>=4?' disabled':'')+'>ACHETER </button></div>'}).join('');
- var h='';
- P.forEach(function(p,i){for(var k=0;k<S.own[i];k++){var o=S.last[i][k]||{left:60,c:0};var ok=o.c!==S.day&&o.left>0;h+='<div class="mis"><b>Produit  #'+p.n+'</b> (n°'+(k+1)+')<br>Reste : '+o.left+' jours en jeu · +'+fmt(p.d)+'/jour<button class="b" onclick="collect('+i+','+k+')"'+(ok?'':' disabled')+'>'+(o.left<=0?'Terminé':ok?'Collecter':'Déjà collecté aujourd’hui')+'</button></div>'}});
- $('orders').innerHTML=h||'<p class="small">Aucune commande pour le moment.</p>';
- $('mlist').innerHTML=M.map(function(m){var d=S.mdone.indexOf(m.lv)>-1,ok=S.friends>=m.need&&!d,pc=Math.min(100,S.friends/m.need*100);return '<div class="mis"><b>Lv'+m.lv+'</b> : Invitez '+m.need+' amis à jouer pour recevoir : <b>'+fmt(m.r)+' Pièces </b><div class="bar"><i style="width:'+pc+'%"></i></div><button class="b" onclick="claim('+m.lv+')"'+(ok?'':' disabled')+'>'+(d?'Récompense reçue':ok?'Recevoir':'Verrouillé')+'</button></div>'}).join('');
- $('hist').innerHTML=S.hist.map(function(t){return '<div class="hist">'+t+'</div>'}).join('')||'<p class="small">Aucun historique.</p>';
- save();
-}
-function openM(i){closeM();$(i).classList.add('on')}
-function closeM(){document.querySelectorAll('.ov').forEach(function(o){o.classList.remove('on')})}
-function msg(t,b){$('msgT').textContent=t;$('msgB').textContent=b;openM('m-msg')}
-function buy(i){var p=P[i];if(S.own[i]>=4)return;if(S.bal<p.price){msg('Solde insuffisant','Il vous faut '+fmt(p.price)+' Pièces .');return}
- S.bal-=p.price;S.own[i]++;S.last[i].push({left:60,c:0});log('Achat Produit #'+p.n+' (−'+fmt(p.price)+')');render()}
-function collect(i,k){var o=S.last[i][k];if(!o||o.c===S.day||o.left<=0)return;o.c=S.day;o.left--;S.bal+=P[i].d;S.ben+=P[i].d;log('Collecte Produit #'+P[i].n+' (+'+fmt(P[i].d)+')');render()}
-function nextDay(){S.day++;render()}
-function pointage(){if(S.lastPt===S.day){msg('Pointage','Déjà pointé aujourd’hui en jeu. Revenez au jour suivant !');return}S.lastPt=S.day;S.bal+=60;S.ben+=60;log('Pointage (+60)');render();msg('Pointage réussi','+60 Pièces ')}
-function useCode(){var c=$('codeIn').value.trim().toUpperCase();if(c==='GIFT225,CIV225,05964'&&!S.code){S.code=1;S.bal+=250;log('Code cadeau (+250)');render();msg('Code Cadeau','+250 Pièces  !')}else msg('Code Cadeau',c==='GIFT225'?'Code déjà utilisé.':'Code invalide.');$('codeIn').value=''}
-function deposit(){var a=+$('depAmt').value;S.bal+=a;log('Dépôt  (+'+fmt(a)+')');render();msg('Dépôt  ','+'+fmt(a)+' Pièces  ajoutées. Fictif !')}
-function withdraw(){var a=+$('retAmt').value;if(S.bal<a){msg('Solde insuffisant','Votre solde est de '+fmt(S.bal)+' Pièces.');return}S.bal-=a;log('Retrait  (−'+fmt(a)+')');render();msg('Retrait  réussi','. Nouveau solde : '+fmt(S.bal)+' Argent.')}
-function invite(){S.friends++;log('Ami invité (réel)');render()}
-function claim(l){var m=M[l-1];if(S.friends<m.need||S.mdone.indexOf(l)>-1)return;S.mdone.push(l);S.bal+=m.r;S.rw+=m.r;log('Mission Lv'+l+' (+'+fmt(m.r)+')');render();msg('Mission Lv'+l,'+'+fmt(m.r)+' Argent 💰')}
-$('nav').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;document.querySelectorAll('.nav button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.pg').forEach(function(p){p.classList.toggle('on',p.id==='p-'+b.dataset.p)});window.scrollTo(0,0)});
-var nm=['67X***','69X***','65X***','66X***'],na=[5200,4000,3050,1500,7500];
-function notif(){$('notif').textContent='+225 , 2 '+nm[Math.floor(Math.random()*4)]+' a retiré '+fmt(na[Math.floor(Math.random()*5)])+' Argent  💰- business'}
-load();render();notif();setInterval(notif,4000);
-function ouvrirPaiement(action){
-  document.getElementById('titrePaiement').innerText = action;
-  document.getElementById('fenetrePaiement').style.display = "flex";
-  window.typeAction = action;
-}
-function fermerPaiement(){
-  document.getElementById('fenetrePaiement').style.display = "none";
-}
-function choisirPaiement(methode){
-  let numero = prompt("Entre ton numéro " + methode + " :");
-  if(numero){
-    alert(window.typeAction + " avec " + methode + " pour " + numero + " en cours...");
-    fermerPaiement();
-  }
-}
-</script><div id="fenetrePaiement" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:999; justify-content:center; align-items:center;">
-<div style="background:#111; padding:20px; border-radius:15px; width:90%; max-width:350px; text-align:center; border:2px solid gold;">
-<h2 id="titrePaiement" style="color:gold;">Dépôt</h2>
-<p style="color:white;">Choisis ton mode de paiement :</p>
-<button onclick="choisirPaiement('Orange')" style="width:100%; padding:12px; margin:5px; background:orange; color:black; font-weight:bold; border-radius:10px;">Orange Money</button>
-<button onclick="choisirPaiement('Wave')" style="width:100%; padding:12px; margin:5px; background:#1dc7ff; color:white; font-weight:bold; border-radius:10px;">Wave</button>
-<button onclick="fermerPaiement()" style="width:100%; padding:10px; margin-top:10px; background:red; color:white; border-radius:10px;">Fermer</button>
-</div>
-</div></body></html>
+      // Les 6 produits électroménagers (dépose tes photos dans img/p1.jpg à img/p6.jpg)
+      var P = [
+        {
+          n: 1,
+          name: "Robot pâtissier",
+          price: 3000,
+          d: 750,
+          days: 30,
+          tot: 22500,
+          quota: 1,
+          img: "p1.jpg.JPG",
+          badge: "🍰"
+        },
+        {
+          n: 2,
+          name: "Blender Bosch",
+          price: 4500,
+          d: 1000,
+          days: 60,
+          tot: 60000,
+          quota: 2,
+          img: "p2.jpg.JPG",
+          badge: "🥤"
+        },
+        {
+          n: 3,
+          name: "Réchaud double",
+          price: 9000,
+          d: 1500,
+          days: 180,
+          tot: 270000,
+          quota: 2,
+          img: "p3.jpg.JPG",
+          badge: "🔥"
+        },
+        {
+          n: 4,
+          name: "Plaque de cuisson",
+          price: 18000,
+          d: 2000,
+          days: 180,
+          tot: 360000,
+          quota: 2,
+          img: "p4.jpg.JPG",
+          badge: "🍳"
+        },
+        {
+          n: 5,
+          name: "Réchaud électrique",
+          price: 27000,
+          d: 3840,
+          days: 180,
+          tot: 691200,
+          quota: 2,
+          img: "p5.jpg.JPG",
+          badge: "⚡"
+        },
+        {
+          n: 6,
+          name: "Friteuse sans huile Air",
+          price: 54000,
+          d: 8280,
+          days: 180,
+          tot: 1490400,
+          quota: 2,
+          img: "p6.jpg
