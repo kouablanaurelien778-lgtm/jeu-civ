@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CIV - Jeu virtuel</title>
+<title>CIV - Jeu </title>
 <style>
 :root{--o:#FF7A00;--od:#E06800;--ol:#FFF1E3;--w:#FFFFFF;--t:#000;--g:#6b6b6b;--line:#f0dcc8}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -65,8 +65,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #000;outline-offset:2
 <!-- ACCUEIL -->
 <section class="view on" id="v-home">
   <div class="cards">
-    <div class="card"><small>Solde Pièces</small><b><span id="bal">0</span> Pièces</b></div>
-    <div class="card alt"><small>Solde Gains</small><b><span id="gain">0</span> Pièce</b></div>
+    <div class="card"><small>Solde</small><b><span id="bal">0</span> argent</b></div>
+    <div class="card alt"><small>Solde Gains</small><b><span id="gain">0</span> Argent</b></div>
   </div>
   <button class="btn" onclick="pointage()">Pointage</button>
 
@@ -83,7 +83,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #000;outline-offset:2
     <button class="btn" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Boutique</button>
   </div>
 
-  <h2 id="shop">Machines Virtuelles CIV</h2>
+  <h2 id="shop">Machines CIV</h2>
   <div id="shopList"></div>
 
   <h2>Mes Machines</h2>
@@ -96,12 +96,12 @@ button:focus-visible,input:focus-visible{outline:3px solid #000;outline-offset:2
 <section class="view" id="v-missions">
   <h2 style="margin-top:4px">Missions</h2>
   <div class="mission"><div><p>Pointage quotidien</p><small>+100 Pièces</small></div><button class="btn sm" id="mPoint" onclick="pointage()">Réclamer</button></div>
-  <div class="mission"><div><p>Inviter un ami dans le jeu</p><small>+500 Pièces</small></div><button class="btn sm" id="mInvite" onclick="invite()">Inviter</button></div>
+  <div class="mission"><div><p>Inviter un ami dans le jeu</p><small>+250 Pièces</small></div><button class="btn sm" id="mInvite" onclick="invite()">Inviter</button></div>
   <div class="mission"><div><p>Répondre à un quiz</p><small>+200 Pièces</small></div><button class="btn sm" id="mQuiz" onclick="quiz()">Jouer</button></div>
   <div class="item" id="gift">
     <h3>Code cadeau</h3>
-    <p class="sub" style="margin-top:4px">Entrez votre code (test : CIV2026 = +1000 Pièces)</p>
-    <input type="text" id="code" placeholder="CODE" autocomplete="off">
+    <p class="sub" style="margin-top:4px">Entrez votre code (test : CIV2026 = +250 Pièces)</p>
+    <input type="text" id="code" placeholder="CODE"("05964", "CIV225", "BIENVENUE",)="off"q>
     <button class="btn" onclick="redeem()">Valider</button>
   </div>
 </section>
@@ -119,8 +119,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #000;outline-offset:2
   <div class="item">
     <h3>Mon code d'équipe</h3>
     <p style="font-size:26px;font-weight:900;letter-spacing:2px;margin:8px 0" id="teamCode"></p>
-    <p class="sub">Partagez ce code avec vos amis. Dans cette version hors ligne, les invitations sont simulées.</p>
-    <button class="btn" onclick="invite()">Inviter un ami (+500 Pièces)</button>
+    <p class="sub">Partagez ce code avec vos amis en ligne.</p>
+    <button class="btn" onclick="invite()">Inviter un ami (+100 Pièces)</button>
   </div>
   <div class="item"><div class="row"><span>Amis invités</span><b id="friends">0</b></div></div>
 </section>
@@ -134,16 +134,18 @@ button:focus-visible,input:focus-visible{outline:3px solid #000;outline-offset:2
   <button data-v="rank" onclick="go('rank')"><span>🏆</span>Classement</button>
   <button data-v="team" onclick="go('team')"><span>👥</span>Équipe</button>
 </nav>
-<footer>Jeu virtuel - Aucun argent réel</footer>
+<footer>Jeu - argent réel</footer>
 
 <script>
 const KEY='civ_game_v1';
 const MACHINES=[
   {id:1,name:'CIV Machine 1',price:4000,perDay:1000,days:60},
   {id:2,name:'CIV Machine 2',price:7000,perDay:1750,days:60},
-  {id:3,name:'CIV Machine 3',price:15000,perDay:3750,days:60}
+  {id:3,name:'CIV Machine 3',price:15000,perDay:3750,days:60},
+  {id:4,name:'CIV Marchine VIP
+4', price : bientôt disponible},
 ];
-const FAKE=[['Koffi',52000],['Awa',48000],['Yao',41500],['Mariam',36200],['Serge',29800]];
+const FAKE=[['Koffi',5200],['Awa',4800],['Yao',4150],['Mariam',3620],['Serge',2980]];
 const today=()=>Math.floor(Date.now()/864e5);
 const fmt=n=>Number(n).toLocaleString('fr-FR');
 
